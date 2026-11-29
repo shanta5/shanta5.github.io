@@ -1,0 +1,701 @@
+<title>Mahmuda Akter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mahmuda Akter, PhD candidate in Computer Science at Missouri S&amp;T. Collaborative perception, 3D vision and vehicular edge computing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bird's-eye-view grid as the page ground; hero pairs name with a live BEV scene, then a single reading column with a wide publications list. */
+:root{
+  --bg:#F3F6F7;          /* cool paper, slight teal bias */
+  --surface:#FFFFFF;
+  --ink:#14212B;         /* asphalt navy */
+  --muted:#55636E;
+  --line:#D5DDE1;
+  --grid:#E3E9EC;
+  --accent:#C98A00;      /* lane-marking amber */
+  --accent-ink:#8A5E00;
+  --lidar:#1C8C88;       /* sensor teal */
+  --road:#DCE3E6;
+  --bad:#C2413A;
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --step-0:1.0625rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:2.2rem; --step-4:clamp(2.6rem,6vw,4.4rem);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1519; --surface:#161E24; --ink:#E6ECEF; --muted:#9AA8B1; --line:#27333B; --grid:#18222A;
+  --accent:#F0B429; --accent-ink:#F0B429; --lidar:#3FC1BA; --road:#1D2830; --bad:#F2766D; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F1519; --surface:#161E24; --ink:#E6ECEF; --muted:#9AA8B1; --line:#27333B; --grid:#18222A;
+  --accent:#F0B429; --accent-ink:#F0B429; --lidar:#3FC1BA; --road:#1D2830; --bad:#F2766D; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:var(--step-0); line-height:1.6;
+}
+a{color:inherit; text-decoration-color:var(--accent); text-underline-offset:3px; text-decoration-thickness:2px}
+a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+.wrap{max-width:1120px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* nav */
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+nav.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px}
+.mark{font-family:var(--font-display); font-weight:800; font-stretch:115%; letter-spacing:.02em; text-decoration:none; font-size:1rem}
+.mark span{color:var(--accent-ink)}
+nav.top ul{display:flex; gap:20px; list-style:none; margin:0; padding:0; flex-wrap:wrap; font-family:var(--font-mono); font-size:.8rem; letter-spacing:.04em; text-transform:uppercase}
+nav.top a{text-decoration:none; color:var(--muted)}
+nav.top a:hover{color:var(--ink)}
+@media (max-width:640px){nav.top ul{display:none}}
+
+/* hero */
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:40px; align-items:center; padding-block:56px 40px}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr; padding-block:36px 28px}}
+.eyebrow{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--lidar); margin:0 0 14px}
+h1{font-family:var(--font-display); font-size:var(--step-4); font-weight:800; font-stretch:112%; line-height:.98; letter-spacing:-.01em; margin:0 0 18px; text-wrap:balance}
+.lede{font-size:var(--step-1); line-height:1.5; color:var(--ink); max-width:34ch; margin:0 0 22px}
+.lede em{font-style:normal; color:var(--accent-ink); font-weight:600}
+.cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; font-family:var(--font-mono); font-size:.82rem; letter-spacing:.03em; text-decoration:none; border:1.5px solid var(--ink); border-radius:3px; background:transparent; color:var(--ink); cursor:pointer}
+.btn.primary{background:var(--ink); color:var(--bg)}
+.btn.primary:hover{background:var(--accent); border-color:var(--accent); color:#111}
+.btn:hover{border-color:var(--accent)}
+.facts{display:flex; flex-wrap:wrap; gap:8px 22px; font-family:var(--font-mono); font-size:.8rem; color:var(--muted); margin:0; padding:0; list-style:none}
+.facts b{color:var(--ink); font-weight:500}
+
+.scene{background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow:hidden; min-width:0}
+.scene canvas{display:block; width:100%; aspect-ratio:4/3; max-width:100%}
+.scene .ctrl{display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; padding:12px 14px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:.78rem; color:var(--muted)}
+.scene input[type=range]{width:100%; accent-color:var(--accent)}
+.scene output{color:var(--ink); font-variant-numeric:tabular-nums; min-width:6.5ch; text-align:right}
+.scene .cap{padding:0 14px 14px; font-size:.9rem; color:var(--muted); margin:0}
+.scene .cap b{color:var(--ink); font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 16px; padding:0 14px 10px; font-family:var(--font-mono); font-size:.72rem; color:var(--muted)}
+.legend i{display:inline-block; width:14px; height:8px; margin-right:6px; vertical-align:middle; border-radius:1px}
+
+/* hero thrust card */
+.thrusts{display:flex; flex-direction:column; gap:12px; min-width:0}
+.thrust{display:grid; gap:4px; padding:18px 20px; background:var(--surface); border:1px solid var(--line); border-radius:6px; text-decoration:none; transition:border-color .15s, transform .15s}
+.thrust:hover{border-color:var(--accent); transform:translateY(-2px); color:inherit}
+@media (prefers-reduced-motion: reduce){.thrust{transition:none}.thrust:hover{transform:none}}
+.thrust .k{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--lidar)}
+.thrust .t{font-family:var(--font-display); font-weight:700; font-size:1.2rem; line-height:1.25}
+.thrust .d{font-size:.92rem; color:var(--muted)}
+.pubcount{margin:4px 0 0; font-family:var(--font-mono); font-size:.8rem; color:var(--muted)}
+.pubcount b{color:var(--ink); font-weight:500}
+
+/* research rows */
+.thrust-rows{display:grid; gap:56px}
+.trow{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; scroll-margin-top:72px}
+.trow.flip .scene{order:2}
+@media (max-width:880px){.trow{grid-template-columns:1fr; gap:22px}.trow.flip .scene{order:0}}
+.ttext{min-width:0}
+.ttext .sub{font-family:var(--font-mono); font-size:.75rem; color:var(--lidar); letter-spacing:.05em; text-transform:uppercase; margin:0 0 6px}
+.ttext h3{font-family:var(--font-display); font-size:var(--step-2); font-weight:800; font-stretch:105%; margin:0 0 10px; line-height:1.15}
+.ttext p{margin:0 0 16px; max-width:62ch}
+.ttext ul{margin:0 0 14px; padding-left:18px}
+.ttext li{margin-bottom:6px}
+.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); margin:0 0 18px}
+@media (max-width:480px){.stats{grid-template-columns:1fr}}
+.stat{padding:14px 14px 14px 0; border-right:1px solid var(--line); min-width:0}
+.stat + .stat{padding-left:14px}
+.stat:last-child{border-right:0}
+@media (max-width:480px){.stat{border-right:0; border-bottom:1px solid var(--line); padding-inline:0}.stat + .stat{padding-left:0}.stat:last-child{border-bottom:0}}
+.stat .n{font-family:var(--font-display); font-weight:700; font-size:var(--step-3); line-height:1; font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.48em; color:var(--muted); font-weight:600; margin-left:2px}
+.stat .l{font-size:.84rem; color:var(--muted); margin-top:6px; line-height:1.35}
+.seg .segbtns{display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; justify-self:start}
+.seg button{font:inherit; font-size:.74rem; padding:5px 10px; background:transparent; color:var(--muted); border:0; cursor:pointer}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+figure.scene{margin:0}
+.scene canvas#vec{aspect-ratio:16/10}
+.seg button{white-space:nowrap}
+@media (max-width:480px){.scene .ctrl.seg{grid-template-columns:1fr auto}.scene .ctrl.seg > span{display:none}}
+
+/* numbers strip */
+.metrics{border-block:1px solid var(--line); background:var(--surface)}
+.metrics .wrap{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding-block:22px}
+@media (max-width:760px){.metrics .wrap{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:18px}}
+.metric{padding-inline:16px; border-left:1px solid var(--line)}
+.metric:first-child{border-left:0; padding-left:0}
+@media (max-width:760px){.metric:nth-child(3){border-left:0; padding-left:0}}
+.metric .n{font-family:var(--font-display); font-weight:700; font-stretch:100%; font-size:var(--step-3); line-height:1; font-variant-numeric:tabular-nums}
+.metric .n small{font-size:.5em; color:var(--muted); font-weight:600}
+.metric .l{font-size:.88rem; color:var(--muted); margin-top:6px; line-height:1.35}
+
+/* sections */
+section.block{padding-block:64px 8px}
+.sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:26px; border-bottom:2px solid var(--ink); padding-bottom:10px}
+.sec-head h2{font-family:var(--font-display); font-size:var(--step-3); font-weight:800; font-stretch:108%; margin:0; line-height:1.05; text-wrap:balance}
+.sec-head .tag{font-family:var(--font-mono); font-size:.75rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-left:auto}
+
+.about{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:48px}
+@media (max-width:820px){.about{grid-template-columns:1fr; gap:28px}}
+.about p{margin:0 0 14px; max-width:65ch}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin:0; font-size:.95rem}
+.kv dt{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:3px}
+.kv dd{margin:0}
+
+.themes{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+@media (max-width:820px){.themes{grid-template-columns:1fr}}
+.theme{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:24px; min-width:0}
+.theme h3{font-family:var(--font-display); font-size:var(--step-2); font-weight:700; margin:0 0 4px; line-height:1.15}
+.theme .sub{font-family:var(--font-mono); font-size:.75rem; color:var(--lidar); letter-spacing:.05em; text-transform:uppercase; margin:0 0 14px}
+.theme p{margin:0 0 12px}
+.theme ul{margin:0; padding-left:18px}
+.theme li{margin-bottom:6px}
+
+/* publications */
+.pubs{list-style:none; margin:0; padding:0; display:grid; gap:0}
+.pub{display:grid; grid-template-columns:5.5rem minmax(0,1fr) auto; gap:20px; padding-block:20px; border-bottom:1px solid var(--line); align-items:start}
+@media (max-width:700px){.pub{grid-template-columns:1fr; gap:6px}}
+.pub .yr{font-family:var(--font-mono); font-size:.85rem; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:3px}
+.pub h3{font-family:var(--font-display); font-size:var(--step-1); font-weight:700; margin:0 0 4px; line-height:1.3}
+.pub h3 .acr{color:var(--accent-ink)}
+.pub .au{margin:0 0 4px; color:var(--muted); font-size:.95rem}
+.pub .au b{color:var(--ink); font-weight:600}
+.pub .ven{margin:0 0 8px; font-style:italic; font-size:.95rem}
+.pub .tldr{margin:0; font-size:.95rem; max-width:70ch}
+.pub .chips{margin-top:10px; padding-top:0}
+.pill{display:inline-block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:20px; border:1px solid var(--line); white-space:nowrap; color:var(--muted)}
+.pill.pub-ok{border-color:var(--lidar); color:var(--lidar)}
+.pill.rev{border-color:var(--accent); color:var(--accent-ink)}
+.pub .links{display:flex; flex-direction:column; gap:8px; align-items:flex-end}
+@media (max-width:700px){.pub .links{flex-direction:row; align-items:center; margin-top:6px}}
+.pub .links a{font-family:var(--font-mono); font-size:.8rem}
+
+/* projects */
+.projects{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden}
+@media (max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:580px){.projects{grid-template-columns:1fr}}
+.proj{background:var(--surface); padding:20px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.proj .st{font-family:var(--font-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.proj .st.live{color:var(--lidar)}
+.proj h3{font-family:var(--font-display); font-size:1.12rem; font-weight:700; margin:0; line-height:1.3}
+.proj p{margin:0; font-size:.95rem; color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px}
+.chip{font-family:var(--font-mono); font-size:.7rem; padding:2px 7px; background:var(--bg); border:1px solid var(--line); border-radius:3px; color:var(--muted)}
+
+/* experience */
+.xp{display:grid; gap:0}
+.job{display:grid; grid-template-columns:11rem minmax(0,1fr); gap:24px; padding-block:20px; border-bottom:1px solid var(--line)}
+@media (max-width:700px){.job{grid-template-columns:1fr; gap:4px}}
+.job .when{font-family:var(--font-mono); font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:4px}
+.job h3{font-family:var(--font-display); font-size:var(--step-1); font-weight:700; margin:0; line-height:1.3}
+.job .org{margin:0 0 8px; color:var(--muted)}
+.job ul{margin:0; padding-left:18px}
+.job li{margin-bottom:4px; max-width:72ch}
+
+.skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:22px 32px}
+.skills h3{font-family:var(--font-mono); font-size:.75rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; font-weight:500}
+.skills p{margin:0}
+
+.awards{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:10px 32px}
+.awards li{display:flex; gap:12px; align-items:baseline; padding-block:6px; border-bottom:1px dashed var(--line)}
+.awards .y{font-family:var(--font-mono); font-size:.8rem; color:var(--accent-ink); min-width:5.5rem; font-variant-numeric:tabular-nums}
+
+/* contact */
+.contact{margin-top:72px; background:var(--ink); color:var(--bg)}
+.contact .wrap{padding-block:56px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:end}
+@media (max-width:800px){.contact .wrap{grid-template-columns:1fr; gap:24px}}
+.contact h2{font-family:var(--font-display); font-size:var(--step-3); font-weight:800; font-stretch:110%; margin:0 0 10px; line-height:1.05}
+.contact p{margin:0; color:color-mix(in srgb,var(--bg) 75%,var(--ink)); max-width:46ch}
+.clist{list-style:none; margin:0; padding:0; display:grid; gap:12px; font-family:var(--font-mono); font-size:.9rem}
+.clist li{display:grid; grid-template-columns:6.5rem minmax(0,1fr) auto; gap:10px; align-items:center; border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink)); padding-bottom:10px}
+.clist .k{font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--accent)}
+.clist .v{overflow-wrap:anywhere; user-select:all}
+.clist a{color:var(--bg)}
+.copy{font:inherit; font-size:.72rem; background:transparent; color:var(--bg); border:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink)); border-radius:3px; padding:3px 8px; cursor:pointer}
+.copy:hover{border-color:var(--accent); color:var(--accent)}
+footer{background:var(--ink); color:color-mix(in srgb,var(--bg) 60%,var(--ink)); font-family:var(--font-mono); font-size:.75rem}
+footer .wrap{padding-block:0 28px}
+</style>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="mark" href="#top">M<span>.</span>Akter</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">PhD Candidate · Computer Science · Missouri S&amp;T</p>
+      <h1>Mahmuda Akter</h1>
+      <p class="lede">I build perception and edge-computing systems that let connected vehicles <em>see further and decide faster</em>, even when the network is late.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="#publications">Publications</a>
+        <a class="btn" href="resume.pdf">Download CV</a>
+      </div>
+      <ul class="facts">
+        <li><b>Graduating</b> May 2027</li>
+        <li><b>Focus</b> 3D perception · ML · optimization</li>
+        <li><b>Open to</b> research &amp; ML engineering roles</li>
+      </ul>
+    </div>
+    <aside class="thrusts" aria-label="Research thrusts">
+      <p class="eyebrow" style="margin:0">Two research thrusts</p>
+      <a class="thrust" href="#perception">
+        <span class="k">01 · Perception</span>
+        <span class="t">Collaborative 3D perception for connected vehicles</span>
+        <span class="d">Mamba, diffusion, BEV fusion · Camera + LiDAR</span>
+      </a>
+      <a class="thrust" href="#edge">
+        <span class="k">02 · Systems</span>
+        <span class="t">Vehicular edge computing and task offloading</span>
+        <span class="d">Matching games, NOMA, ML mobility prediction</span>
+      </a>
+      <p class="pubcount"><b>4</b> IEEE papers · <b>2</b> under review · Kummer Doctoral Fellow</p>
+    </aside>
+  </div>
+</header>
+
+
+<main>
+<section class="block wrap" id="about">
+  <div class="sec-head"><h2>About</h2><span class="tag">CReWMaN Lab</span></div>
+  <div class="about">
+    <div>
+      <p>I'm a fourth-year PhD candidate in Computer Science at Missouri University of Science and Technology, advised in the CReWMaN Lab. My research sits where deep learning meets networked systems: how autonomous vehicles share what they see, and how they split heavy computation with roadside infrastructure without missing a deadline.</p>
+      <p>On the perception side I work with state-space models (Mamba), diffusion U-Nets and BEV fusion for multi-agent 3D object detection. On the systems side I design offloading and resource-allocation schemes using matching theory, NOMA channel models and learned mobility prediction, validated in SUMO and OMNeT++ on real traffic datasets.</p>
+      <p>Before my PhD I supported a cloud EV-charging platform at Mulytic Labs, monitoring live telemetry from stations across Germany on AWS.</p>
+    </div>
+    <dl class="kv">
+      <dt>Degree</dt><dd>PhD, Computer Science<br>Missouri S&amp;T · GPA 3.82 · exp. May 2027</dd>
+      <dt>Prior</dt><dd>BSc, Electronics &amp; Communication Eng.<br>KUET, Bangladesh · 2020</dd>
+      <dt>Fellowship</dt><dd>Kummer Innovation &amp; Entrepreneurship Doctoral Fellow, 2022–2026</dd>
+      <dt>Based in</dt><dd>Rolla, Missouri, USA</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="block wrap" id="research">
+  <div class="sec-head"><h2>Research</h2><span class="tag">Two thrusts</span></div>
+  <div class="thrust-rows">
+    <article class="trow" id="perception">
+      <figure class="scene">
+        <canvas id="bev" role="img" aria-label="Bird's-eye view of an intersection. The ego vehicle shares LiDAR detections with two neighbors over a delayed link; dashed boxes show where the delayed message says the neighbors are."></canvas>
+        <div class="ctrl">
+          <label for="delay">V2V delay</label>
+          <input id="delay" type="range" min="0" max="400" step="20" value="400">
+          <output id="delayOut" for="delay">400 ms</output>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>ego vehicle</span>
+          <span><i style="background:var(--ink)"></i>neighbor, true position</span>
+          <span><i style="border:1.5px dashed var(--muted)"></i>stale detection</span>
+        </div>
+        <figcaption class="cap">At 12 m/s a neighbor travels <b id="shift">4.8 m</b> before its message lands. My model predicts where it is now instead of trusting the stale box.</figcaption>
+      </figure>
+      <div class="ttext">
+        <p class="sub">Thrust 01 · 3D detection · V2V · asynchrony</p>
+        <h3>Collaborative perception</h3>
+        <p>A single car sees only part of the road. Sharing sensor features between vehicles fills the gaps, but those features arrive late and out of sync. I build models that fuse them anyway.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">88.26<small>%</small></div><div class="l">AP@50 on OPV2V, Camera + LiDAR, no delay</div></div>
+          <div class="stat"><div class="n">81.61<small>%</small></div><div class="l">AP@50 kept under 400 ms V2V delay</div></div>
+          <div class="stat"><div class="n">53<small>ms</small></div><div class="l">post-encoder inference on H100, about 3× faster than RTX 4080</div></div>
+        </div>
+        <ul>
+          <li>Mamba (selective state-space) fusion of latent states with a FiLM-conditioned diffusion U-Net, with a consistency guarantee.</li>
+          <li>Trained on 3× H100 GPUs; validated on OPV2V and the real-world V2V4Real dataset.</li>
+          <li>Now: forward–backward smoothing to align feature states across vehicles under occlusion.</li>
+        </ul>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">Mamba / SSM</span><span class="chip">Diffusion</span><span class="chip">BEV fusion</span><span class="chip">OpenCOOD</span><span class="chip">Multi-GPU</span></div>
+      </div>
+    </article>
+
+    <article class="trow flip" id="edge">
+      <figure class="scene">
+        <canvas id="vec" role="img" aria-label="Vehicles drive through a roadside unit's coverage zone. Each must finish a computing task before leaving; with partial offloading the roadside unit takes a share of each task and most deadlines are met."></canvas>
+        <div class="ctrl seg" role="group" aria-label="Execution mode">
+          <span>Mode</span>
+          <div class="segbtns">
+            <button type="button" id="modeLocal" aria-pressed="false">On-board only</button>
+            <button type="button" id="modeSplit" aria-pressed="true">Partial offloading</button>
+          </div>
+          <output id="metOut">0 / 0</output>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>computed on vehicle</span>
+          <span><i style="background:var(--lidar)"></i>computed on RSU</span>
+          <span><i style="background:var(--bad)"></i>deadline missed</span>
+        </div>
+        <figcaption class="cap">Each car must finish its task before it leaves the roadside unit's range. <b id="metText">Splitting the work</b> between car and RSU is what my offloading frameworks optimize.</figcaption>
+      </figure>
+      <div class="ttext">
+        <p class="sub">Thrust 02 · Offloading · matching games · NOMA</p>
+        <h3>Vehicular edge computing</h3>
+        <p>Autonomous vehicles can hand part of a heavy task to a roadside unit, but only while they are in range. I design partitioning and allocation schemes that respect that moving deadline.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">59<small>%</small></div><div class="l">avg. improvement over MTO baseline with NOMA offloading (SPEED)</div></div>
+          <div class="stat"><div class="n">54<small>%</small></div><div class="l">lower offloading latency, 52% lower energy with matching games (MOVE)</div></div>
+          <div class="stat"><div class="n">16<small>%</small></div><div class="l">fewer deadline outages with ML sojourn-time prediction</div></div>
+        </div>
+        <ul>
+          <li>Matching-game allocation (deferred acceptance, matching with externalities) for scarce RSU resources.</li>
+          <li>Sojourn-time estimation from DFT mobility models and Random Forest prediction on inD and highD data.</li>
+          <li>Now: agentic-AI partial offloading for joint compute and spectrum allocation.</li>
+        </ul>
+        <div class="chips"><span class="chip">Random Forest</span><span class="chip">NOMA / 3GPP</span><span class="chip">Matching theory</span><span class="chip">SUMO + OMNeT++</span><span class="chip">Optimization</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block wrap" id="publications">
+  <div class="sec-head"><h2>Publications</h2><a class="tag" href="https://scholar.google.com/citations?user=ngD3eTAAAAAJ&amp;hl=en">Google Scholar ↗</a></div>
+  <ol class="pubs" reversed>
+    <li class="pub">
+      <span class="yr">2026</span>
+      <div>
+        <h3>Delay-aware Camera–LiDAR collaborative perception with state-space models and diffusion</h3>
+        <p class="au"><b>M. Akter</b> et al.</p>
+        <p class="ven">Manuscript under review</p>
+        <p class="tldr">A five-stage network that fuses BEV features arriving late from other vehicles. A Mamba (selective state-space) model tracks how the road evolves, and a FiLM-conditioned diffusion U-Net refines the fused BEV map before 3D detection. I built the full pipeline in PyTorch on OpenCOOD with SECOND LiDAR and ResNet-101 / EfficientNet camera encoders, trained it on 3× NVIDIA H100 GPUs, profiled inference on H100 and RTX 4080, and benchmarked it against CoBEVT, V2X-ViT and Where2comm. Results: 88.26% AP@50 at 0 ms and 81.61% at 400 ms delay on OPV2V, with real-world validation on V2V4Real.</p>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">Mamba / SSM</span><span class="chip">Diffusion U-Net</span><span class="chip">BEV fusion</span><span class="chip">3D object detection</span><span class="chip">Multi-modal Camera + LiDAR</span><span class="chip">Multi-GPU training</span><span class="chip">OpenCOOD</span></div>
+      </div>
+      <div class="links"><span class="pill rev">Under review</span></div>
+    </li>
+    <li class="pub">
+      <span class="yr">2025</span>
+      <div>
+        <h3><span class="acr">SPEED</span>: Smart Partial Offloading and Energy-Aware Decisions in Vehicular Edge Computing</h3>
+        <p class="au"><b>M. Akter</b>*, A. Satpathy*, D. Sengupta, S. K. Das <span style="font-size:.85em">(*equal contribution)</span></p>
+        <p class="ven">IEEE Transactions on Intelligent Transportation Systems</p>
+        <p class="tldr">Energy-aware task partitioning with a 3GPP TR 38.901 + NOMA channel model and ML sojourn-time prediction. 53–59% average improvement over ECOS, MTO and SOM.</p>
+        <div class="chips"><span class="chip">Random Forest</span><span class="chip">NOMA</span><span class="chip">3GPP TR 38.901</span><span class="chip">SUMO + OMNeT++</span><span class="chip">Optimization</span></div>
+      </div>
+      <div class="links"><span class="pill rev">Under review</span></div>
+    </li>
+    <li class="pub">
+      <span class="yr">2024</span>
+      <div>
+        <h3><span class="acr">MIME</span>: Mobility-Induced Dynamic Matching for Partial Offloading in Vehicular Edge Computing</h3>
+        <p class="au"><b>M. Akter</b>, D. Sengupta, A. Satpathy, S. K. Das</p>
+        <p class="ven">IEEE 49th Conference on Local Computer Networks (LCN), Normandy, France</p>
+        <p class="tldr">DFT-based velocity estimation plus matching with externalities. Cuts offloading latency 24.6% and energy 11.2% on the inD dataset.</p>
+        <div class="chips"><span class="chip">Signal processing (DFT)</span><span class="chip">Matching theory</span><span class="chip">SUMO</span><span class="chip">Real-world traffic data</span></div>
+      </div>
+      <div class="links"><span class="pill pub-ok">Published</span><a href="https://ieeexplore.ieee.org/abstract/document/10639795">IEEE Xplore ↗</a></div>
+    </li>
+    <li class="pub">
+      <span class="yr">2024</span>
+      <div>
+        <h3><span class="acr">MOVE</span>: Matching Game for Partial Offloading in Vehicular Edge Computing</h3>
+        <p class="au"><b>M. Akter</b>§, D. Sengupta§, A. Satpathy, S. Das <span style="font-size:.85em">(§equal contribution)</span></p>
+        <p class="ven">IEEE International Conference on Communications (ICC), Denver, USA</p>
+        <p class="tldr">Deferred acceptance with a unified vehicle ranking and an energy-aware partitioning strategy. 54% lower latency and 52% lower energy than baselines.</p>
+        <div class="chips"><span class="chip">Game theory</span><span class="chip">Deferred acceptance</span><span class="chip">Python simulation</span></div>
+      </div>
+      <div class="links"><span class="pill pub-ok">Published</span><a href="https://ieeexplore.ieee.org/abstract/document/10622282">IEEE Xplore ↗</a></div>
+    </li>
+    <li class="pub">
+      <span class="yr">2020</span>
+      <div>
+        <h3>A Novel Approach to Reduce Bandwidth Cost and Balance Network and Server Level Load in Intra Data Center Network</h3>
+        <p class="au"><b>M. Akter</b>, M. M. S. Maswood, S. S. Sonia, A. G. Alharbi</p>
+        <p class="ven">IEEE 63rd International Midwest Symposium on Circuits and Systems (MWSCAS)</p>
+        <p class="tldr">A MILP model that balances link and server load to lower bandwidth cost and delay.</p>
+        <div class="chips"><span class="chip">MILP</span><span class="chip">Network optimization</span></div>
+      </div>
+      <div class="links"><span class="pill pub-ok">Published</span><a href="https://ieeexplore.ieee.org/abstract/document/9184458">IEEE Xplore ↗</a></div>
+    </li>
+  </ol>
+</section>
+
+<section class="block wrap" id="projects">
+  <div class="sec-head"><h2>Projects</h2><span class="tag">Research &amp; side work</span></div>
+  <div class="projects">
+    <article class="proj">
+      <span class="st live">In progress</span>
+      <h3>Agentic AI for partial offloading</h3>
+      <p>An agent-based framework that allocates compute and spectrum on the fly as channels and edge load change.</p>
+      <div class="chips"><span class="chip">Agentic AI</span><span class="chip">Resource allocation</span></div>
+    </article>
+    <article class="proj">
+      <span class="st live">In progress</span>
+      <h3>Forward–backward smoothing for V2V perception</h3>
+      <p>Aligns temporal feature states across vehicles to handle communication asynchrony and occlusion.</p>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">OpenCOOD</span><span class="chip">State estimation</span></div>
+    </article>
+    <article class="proj">
+      <span class="st">Research</span>
+      <h3>V2V offloading with stable matching</h3>
+      <p>Vehicle-to-vehicle task offloading using stable matching and Dijkstra routing, beating random and greedy baselines on completion latency.</p>
+      <div class="chips"><span class="chip">Matching theory</span><span class="chip">Graph algorithms</span></div>
+    </article>
+    <article class="proj">
+      <span class="st">Research</span>
+      <h3>Cluster-then-match offloading</h3>
+      <p>K-Means picks candidate helper vehicles, then a deferred acceptance algorithm allocates cooperative tasks.</p>
+      <div class="chips"><span class="chip">K-Means</span><span class="chip">DAA</span><span class="chip">Python</span></div>
+    </article>
+    <article class="proj">
+      <span class="st">Course project</span>
+      <h3>Political bias on Truth Social</h3>
+      <p>Graph analysis of community formation, celebrity influence and information diffusion on the Truth Social network.</p>
+      <div class="chips"><span class="chip">NetworkX</span><span class="chip">Graph theory</span></div>
+    </article>
+    <article class="proj">
+      <span class="st">Undergraduate</span>
+      <h3>Railway crack and obstacle detection</h3>
+      <p>Image-processing system that spots track defects and sends GPS-tagged alerts over GSM in real time.</p>
+      <div class="chips"><span class="chip">Computer vision</span><span class="chip">Embedded</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="block wrap" id="experience">
+  <div class="sec-head"><h2>Experience</h2><span class="tag">2019 – now</span></div>
+  <div class="xp">
+    <div class="job">
+      <span class="when">Aug 2022 – now</span>
+      <div>
+        <h3>Graduate Research Assistant</h3>
+        <p class="org">CReWMaN Lab, Missouri University of Science and Technology · Rolla, MO</p>
+        <ul>
+          <li>Built a Camera–LiDAR collaborative perception model fusing Mamba latent states with a diffusion U-Net; trained across 3× H100 GPUs.</li>
+          <li>Designed NOMA-enabled and matching-based offloading frameworks, cutting latency and energy by up to 59% in SUMO/OMNeT++ co-simulation.</li>
+          <li>Published at IEEE ICC and IEEE LCN; journal paper under review at IEEE T-ITS.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <span class="when">Apr 2021 – Nov 2021</span>
+      <div>
+        <h3>Technical Support Engineer</h3>
+        <p class="org">Mulytic Labs GmbH · Dhaka, Bangladesh</p>
+        <ul>
+          <li>Supported a cloud EV-charging platform with stations in Germany connected through AWS clusters.</li>
+          <li>Monitored live telemetry from stations, ports and grid components with Kibana and Grafana dashboards, alerts and logs.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <span class="when">Feb 2019 – Jan 2020</span>
+      <div>
+        <h3>Undergraduate Researcher</h3>
+        <p class="org">Khulna University of Engineering and Technology · Khulna, Bangladesh</p>
+        <ul>
+          <li>Formulated a MILP model for data-center resource allocation (published at IEEE MWSCAS 2020).</li>
+          <li>Built a railway crack-detection prototype with GPS and GSM alerting.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" id="skills">
+  <div class="sec-head"><h2>Skills</h2><span class="tag">Toolbox</span></div>
+  <div class="skills">
+    <div><h3>Languages &amp; ML</h3><p>Python, C/C++, PyTorch, TensorFlow, scikit-learn, Pandas, NetworkX</p></div>
+    <div><h3>3D vision</h3><p>Open3D, MMDetection3D, OpenCOOD, BEV fusion, Mamba / SSMs, diffusion models</p></div>
+    <div><h3>Simulation &amp; networks</h3><p>SUMO, OMNeT++, Wireshark, 3GPP channel models, NOMA</p></div>
+    <div><h3>Cloud &amp; ops</h3><p>AWS, Kibana, Grafana, multi-GPU training</p></div>
+    <div><h3>Methods</h3><p>Mathematical optimization (MILP), matching theory, graph theory, clustering</p></div>
+  </div>
+</section>
+
+<section class="block wrap" id="awards">
+  <div class="sec-head"><h2>Awards</h2><span class="tag">Honors &amp; grants</span></div>
+  <ul class="awards">
+    <li><span class="y">2022–2026</span>Kummer Innovation &amp; Entrepreneurship Doctoral Fellowship</li>
+    <li><span class="y">2024</span>IEEE LCN student travel grant</li>
+    <li><span class="y">2024</span>NSF IEEE ICC student travel grant</li>
+    <li><span class="y">2023</span>NSF IEEE PerCom student travel grant</li>
+    <li><span class="y">BSc</span>Educational Board Scholarship</li>
+  </ul>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>I'm looking for research scientist and ML engineering roles in autonomous driving, 3D perception and edge AI, starting 2027. Internships welcome before then.</p>
+    </div>
+    <ul class="clist">
+      <li><span class="k">Email</span><span class="v" id="em">shantamahmuda05@gmail.com</span><button class="copy" type="button" data-copy="em">Copy</button></li>
+      <li><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/mahmuda-akter-67657b189">mahmuda-akter-67657b189 ↗</a><span></span></li>
+      <li><span class="k">Scholar</span><a class="v" href="https://scholar.google.com/citations?user=ngD3eTAAAAAJ&amp;hl=en">Google Scholar profile ↗</a><span></span></li>
+      <li><span class="k">CV</span><a class="v" href="resume.pdf">resume.pdf</a><span></span></li>
+    </ul>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Mahmuda Akter</div></footer>
+
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy), t=el.textContent;
+      function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+      try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)},sel);}catch(e){sel();}
+    });
+  });
+
+  // BEV scene
+  var cv=document.getElementById('bev'), ctx=cv.getContext('2d');
+  var slider=document.getElementById('delay'), out=document.getElementById('delayOut'), shiftEl=document.getElementById('shift');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1, VIEW_M=56, SPEED=12; // metres across, m/s
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function delay(){return +slider.value;}
+  function updateText(){var d=delay();out.textContent=d+' ms';shiftEl.textContent=(SPEED*d/1000).toFixed(1)+' m';}
+  slider.addEventListener('input',function(){updateText(); if(reduce) draw(6);});
+  updateText();
+
+  function wrap(v,a,b){var L=b-a;return ((v-a)%L+L)%L+a;}
+  function car(x,y,ang,ppm,fill,stroke,dashed){
+    var L=4.6*ppm,Wd=1.9*ppm;ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+    if(dashed){ctx.setLineDash([4,3]);ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.strokeRect(-L/2,-Wd/2,L,Wd);}
+    else{ctx.fillStyle=fill;ctx.fillRect(-L/2,-Wd/2,L,Wd);ctx.fillStyle=stroke;ctx.fillRect(L/2-L*.22,-Wd/2+2,L*.12,Wd-4);}
+    ctx.restore();
+  }
+  function draw(t){
+    if(!W) return;
+    var c={bg:tok('--surface'),road:tok('--road'),grid:tok('--grid'),ink:tok('--ink'),muted:tok('--muted'),acc:tok('--accent'),lid:tok('--lidar'),line:tok('--line')};
+    var ppm=W/VIEW_M, cx=W*0.62, cy=H*0.55, laneW=3.5*ppm, roadW=laneW*4;
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+    // BEV grid, 4 m cells
+    ctx.strokeStyle=c.grid;ctx.lineWidth=1;ctx.beginPath();
+    for(var gx=0;gx<W;gx+=4*ppm){ctx.moveTo(gx+.5,0);ctx.lineTo(gx+.5,H);} for(var gy=0;gy<H;gy+=4*ppm){ctx.moveTo(0,gy+.5);ctx.lineTo(W,gy+.5);} ctx.stroke();
+    // roads
+    ctx.fillStyle=c.road;ctx.fillRect(0,cy-roadW/2,W,roadW);ctx.fillRect(cx-roadW/2,0,roadW,H);
+    // markings
+    ctx.strokeStyle=c.acc;ctx.lineWidth=2;ctx.setLineDash([]);ctx.beginPath();
+    ctx.moveTo(0,cy);ctx.lineTo(cx-roadW/2,cy);ctx.moveTo(cx+roadW/2,cy);ctx.lineTo(W,cy);
+    ctx.moveTo(cx,0);ctx.lineTo(cx,cy-roadW/2);ctx.moveTo(cx,cy+roadW/2);ctx.lineTo(cx,H);ctx.stroke();
+    ctx.strokeStyle=c.line;ctx.setLineDash([3*ppm,3*ppm]);ctx.lineWidth=1.5;ctx.beginPath();
+    [-1,1].forEach(function(s){ctx.moveTo(0,cy+s*laneW);ctx.lineTo(cx-roadW/2,cy+s*laneW);ctx.moveTo(cx+roadW/2,cy+s*laneW);ctx.lineTo(W,cy+s*laneW);
+      ctx.moveTo(cx+s*laneW,0);ctx.lineTo(cx+s*laneW,cy-roadW/2);ctx.moveTo(cx+s*laneW,cy+roadW/2);ctx.lineTo(cx+s*laneW,H);});
+    ctx.stroke();ctx.setLineDash([]);
+
+    var d=delay()/1000, v=SPEED*ppm, m=6*ppm;
+    // ego: slow, eastbound lower lane
+    var ego={x:wrap(W*0.18+t*4*ppm,-m,cx-roadW/2-3*ppm),y:cy+laneW*1.5,a:0};
+    // neighbor B westbound upper lane, neighbor C southbound
+    function bAt(tt){return {x:wrap(W*0.95-tt*v,-m,W+m),y:cy-laneW*1.5,a:Math.PI};}
+    function cAt(tt){return {x:cx-laneW*1.5,y:wrap(-H*0.75+tt*v,-m,H+m),a:Math.PI/2};}
+    var B=bAt(t),C=cAt(t),Bs=bAt(t-d),Cs=cAt(t-d);
+
+    // lidar range and sweep
+    var R=22*ppm;ctx.strokeStyle=c.lid;ctx.globalAlpha=.35;ctx.lineWidth=1;ctx.beginPath();ctx.arc(ego.x,ego.y,R,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=.12;ctx.fillStyle=c.lid;ctx.beginPath();var sa=t*2.4;ctx.moveTo(ego.x,ego.y);ctx.arc(ego.x,ego.y,R,sa,sa+0.5);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+
+    // V2V links to stale positions
+    ctx.strokeStyle=c.lid;ctx.setLineDash([2,4]);ctx.lineWidth=1.2;ctx.beginPath();
+    [Bs,Cs].forEach(function(p){ctx.moveTo(ego.x,ego.y);ctx.lineTo(p.x,p.y);});ctx.stroke();ctx.setLineDash([]);
+
+    // stale + true
+    [[Bs,B],[Cs,C]].forEach(function(pr){
+      var s=pr[0],r=pr[1];
+      if(d>0){car(s.x,s.y,s.a,ppm,null,c.muted,true);
+        if(Math.hypot(s.x-r.x,s.y-r.y)<W/2){ctx.strokeStyle=c.muted;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(r.x,r.y);ctx.stroke();}}
+      car(r.x,r.y,r.a,ppm,c.ink,c.bg,false);
+    });
+    car(ego.x,ego.y,ego.a,ppm,c.acc,c.bg,false);
+
+    // RSU
+    var rx=cx+roadW/2+3*ppm, ry=cy-roadW/2-3*ppm;
+    ctx.fillStyle=c.ink;ctx.fillRect(rx-4,ry-4,8,8);ctx.strokeStyle=c.ink;ctx.globalAlpha=.4;
+    var pulse=(t*0.6)%1;ctx.beginPath();ctx.arc(rx,ry,6+pulse*14*ppm/3,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+    ctx.font='500 10px "JetBrains Mono", monospace';ctx.fillStyle=c.muted;ctx.fillText('RSU',rx+8,ry+3);
+    ctx.fillText('EGO',ego.x-10,ego.y+1.9*ppm+12);
+    ctx.fillText('4 m grid',8,H-8);
+  }
+  var t0=null;
+  function loop(ts){if(t0===null)t0=ts;draw((ts-t0)/1000);requestAnimationFrame(loop);}
+  size();
+  if(window.ResizeObserver){new ResizeObserver(function(){size(); if(reduce) draw(6);}).observe(cv);} else addEventListener('resize',size);
+  if(reduce){draw(6);} else requestAnimationFrame(loop);
+  // ---------- Edge computing scene ----------
+  (function(){
+    var cv=document.getElementById('vec'); if(!cv) return; var ctx=cv.getContext('2d');
+    var bL=document.getElementById('modeLocal'), bS=document.getElementById('modeSplit'), metOut=document.getElementById('metOut'), metText=document.getElementById('metText');
+    var W=0,H=0,dpr=1, VIEW=90, COV=26; // metres across, RSU radius
+    var LOCAL=1.0, RSU_CAP=4.2, WORK=6.0;  // work units, units/s
+    var mode='split', cars=[], met=0, total=0, spawnT=0, simT=0, seed=7;
+    function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+    function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+    function setMode(m){mode=m;bL.setAttribute('aria-pressed',m==='local');bS.setAttribute('aria-pressed',m==='split');met=0;total=0;cars=[];spawnT=0;simT=0;seed=7;
+      metText.textContent=m==='split'?'Splitting the work':'Running everything on board'; prime(); if(reduce) draw();}
+    bL.addEventListener('click',function(){setMode('local')}); bS.addEventListener('click',function(){setMode('split')});
+    function step(dt){
+      simT+=dt; spawnT-=dt;
+      if(spawnT<=0){cars.push({x:-6,lane:rnd()<.5?0:1,v:9+rnd()*7,done:0,loc:0,rsu:0,state:'pending'});spawnT=1.5+rnd()*1.2;}
+      var cx=VIEW/2, inCov=cars.filter(function(c){return Math.abs(c.x-cx)<=COV && c.state==='run';});
+      var share=inCov.length?RSU_CAP/inCov.length:0;
+      cars.forEach(function(c){
+        c.x+=c.v*dt;
+        var inside=Math.abs(c.x-cx)<=COV;
+        if(c.state==='pending' && inside) c.state='run';
+        if(c.state==='run'){
+          if(inside){var a=LOCAL*dt, b=mode==='split'?share*dt:0, need=WORK-c.done, tot=a+b; if(tot>need){a*=need/tot;b*=need/tot;}
+            c.loc+=a;c.rsu+=b;c.done+=a+b; if(c.done>=WORK-1e-6){c.state='ok';met++;total++;}}
+          else {c.state='miss';total++;}
+        }
+      });
+      cars=cars.filter(function(c){return c.x<VIEW+8;});
+      metOut.textContent=met+' / '+total+' met';
+    }
+    function prime(){for(var i=0;i<240;i++) step(1/30);}
+    function draw(){
+      if(!W) return;
+      var c={bg:tok('--surface'),road:tok('--road'),grid:tok('--grid'),ink:tok('--ink'),muted:tok('--muted'),acc:tok('--accent'),lid:tok('--lidar'),line:tok('--line'),bad:tok('--bad')};
+      var ppm=W/VIEW, cy=H*0.62, laneW=3.6*ppm, cx=W/2;
+      ctx.clearRect(0,0,W,H);ctx.fillStyle=c.bg;ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle=c.grid;ctx.lineWidth=1;ctx.beginPath();
+      for(var gx=0;gx<W;gx+=5*ppm){ctx.moveTo(gx+.5,0);ctx.lineTo(gx+.5,H);} for(var gy=0;gy<H;gy+=5*ppm){ctx.moveTo(0,gy+.5);ctx.lineTo(W,gy+.5);} ctx.stroke();
+      // coverage zone
+      var R=COV*ppm, ry=cy-laneW*2-4*ppm;
+      ctx.fillStyle=c.lid;ctx.globalAlpha=.08;ctx.fillRect(cx-R,0,2*R,H);ctx.globalAlpha=1;
+      ctx.strokeStyle=c.lid;ctx.setLineDash([4,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-R+.5,0);ctx.lineTo(cx-R+.5,H);ctx.moveTo(cx+R-.5,0);ctx.lineTo(cx+R-.5,H);ctx.stroke();ctx.setLineDash([]);
+      // road
+      ctx.fillStyle=c.road;ctx.fillRect(0,cy-laneW,W,laneW*2);
+      ctx.strokeStyle=c.acc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy-laneW);ctx.lineTo(W,cy-laneW);ctx.moveTo(0,cy+laneW);ctx.lineTo(W,cy+laneW);ctx.stroke();
+      ctx.strokeStyle=c.line;ctx.setLineDash([3*ppm,3*ppm]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();ctx.setLineDash([]);
+      // RSU
+      ctx.fillStyle=c.ink;ctx.fillRect(cx-6,ry-6,12,12);ctx.fillRect(cx-1,ry+6,2,cy-laneW-ry-6);
+      ctx.font='500 10px "JetBrains Mono", monospace';ctx.fillStyle=c.muted;ctx.textAlign='center';
+      ctx.fillText('RSU',cx,ry-12);ctx.fillText('coverage ends',cx+R,14);ctx.fillText('coverage starts',cx-R,14);ctx.textAlign='left';
+      // cars
+      cars.forEach(function(k){
+        var x=k.x*ppm, y=cy+(k.lane?laneW/2:-laneW/2), L=4.6*ppm, Wd=1.9*ppm;
+        if(k.state==='run' && mode==='split'){ctx.strokeStyle=c.lid;ctx.globalAlpha=.6;ctx.setLineDash([2,3]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,ry);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}
+        ctx.fillStyle=k.state==='miss'?c.bad:c.ink;ctx.fillRect(x-L/2,y-Wd/2,L,Wd);
+        // task bar
+        var bw=Math.max(34,7*ppm), bh=6, bx=x-bw/2, by=(k.lane?y+Wd/2+6:y-Wd/2-6-bh);
+        ctx.fillStyle=c.bg;ctx.fillRect(bx,by,bw,bh);ctx.strokeStyle=k.state==='miss'?c.bad:c.line;ctx.lineWidth=1;ctx.strokeRect(bx+.5,by+.5,bw-1,bh-1);
+        var fl=bw*k.loc/WORK, fr=bw*k.rsu/WORK;
+        ctx.fillStyle=c.acc;ctx.fillRect(bx,by,fl,bh);ctx.fillStyle=c.lid;ctx.fillRect(bx+fl,by,fr,bh);
+        if(k.state==='ok'){ctx.fillStyle=c.lid;ctx.fillText('✓',bx+bw+3,by+bh);} if(k.state==='miss'){ctx.fillStyle=c.bad;ctx.fillText('✗',bx+bw+3,by+bh);}
+      });
+      ctx.fillStyle=c.muted;ctx.fillText('5 m grid',8,H-8);
+    }
+    var last=null;
+    function loop(ts){if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;step(dt);draw();requestAnimationFrame(loop);}
+    size(); prime();
+    if(window.ResizeObserver){new ResizeObserver(function(){size(); if(reduce) draw();}).observe(cv);}
+    if(reduce) draw(); else requestAnimationFrame(loop);
+  })();
+})();
+</script>
